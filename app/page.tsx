@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, AudioLines, CheckCircle2, Clapperboard, Film, LockKeyhole, Play, ShieldCheck, Sparkles, WandSparkles } from "lucide-react";
+import { ArrowRight, AudioLines, CheckCircle2, Clapperboard, Film, LockKeyhole, Play, ShieldCheck, WandSparkles } from "lucide-react";
 import { configured } from "@/lib/supabase";
 const features = [
   { icon: <Clapperboard size={19}/>, title: "Production studio", text: "From idea to a researched script and polished short-form edit." },
@@ -10,7 +10,7 @@ const features = [
 export default function Home() {
  return <div className="site">
   <header className="nav shell">
-    <Link className="brand" href="/"><span className="brand-icon"><Sparkles size={19}/></span><span>AFriendly<span className="brand-muted">.Studio</span></span></Link>
+    <Link className="brand" href="/"><span className="brand-icon" aria-hidden="true"><span className="macdot"/><span className="macdot"/><span className="macdot"/><span className="macdot"/></span><span>macdots<span className="brand-muted">.studio</span></span></Link>
     <div className="nav-right"><span className="private-label"><LockKeyhole size={13}/> Private beta</span><Link href="/studio" className="nav-link">Open studio <ArrowRight size={14}/></Link></div>
   </header>
   <main className="shell">
@@ -23,7 +23,7 @@ export default function Home() {
         <span className="helper"><CheckCircle2 size={15}/> Early-stage access only</span>
       </div>
       <div className="hero-preview" aria-label="Illustration of production workflow, not a live analytics dashboard">
-        <div className="preview-top"><span><i className="dot"/><i className="dot"/><i className="dot"/></span><span>AFriendly / Creative workspace</span><span className="preview-tag">PRODUCT PREVIEW</span></div>
+        <div className="preview-top"><span><i className="dot"/><i className="dot"/><i className="dot"/></span><span>MacDots / Creative workspace</span><span className="preview-tag">PRODUCT PREVIEW</span></div>
         <div className="preview-body">
           <aside className="mock-side"><div className="mock-logo">a.</div><div className="mock-side-active">◫</div><div>▣</div><div>◷</div><div>◈</div></aside>
           <div className="mock-main"><div className="tiny-title">A CREATIVE STUDIO, NOT ANOTHER TOOL</div>
@@ -40,6 +40,6 @@ export default function Home() {
     <section className="features"><div><span className="overline">ONE FRIENDLY WORKSPACE</span><h2>From the spark of an idea<br/>to the video they remember.</h2></div><div className="feature-grid">{features.map(f=><article key={f.title} className="feature"><div className="feature-icon">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p></article>)}</div></section>
     <section className="launch-box"><div><span className="overline">PRIVATE CLOUD BETA</span><h2>Building something good takes care.</h2><p>The hosted studio is being connected to dedicated tenant-isolated storage and YouTube authentication. Until verification is complete, publishing and billing remain disabled.</p></div><Link className="secondary" href="/studio">View setup status <ArrowRight size={17}/></Link></section>
   </main>
-  <footer className="shell"><span>© 2026 AFriendly Studio. Private beta.</span><span>{configured ? "Identity provider configured" : "Customer sign-in not yet enabled"} · No live creator data exposed</span></footer>
+  <footer className="shell"><span>© 2026 MacDots Studio. Private beta.</span><span>{configured ? "Identity provider configured" : "Customer sign-in not yet enabled"} · No live creator data exposed</span></footer>
  </div>;
 }

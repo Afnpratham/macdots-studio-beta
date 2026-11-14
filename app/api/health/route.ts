@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export async function GET() {
   return NextResponse.json({
-    name: "AFriendly Studio",
+    name: "MacDots Studio",
     status: "private-beta-scaffold",
     dashboard: "deployed",
     authentication: process.env.NEXT_PUBLIC_SUPABASE_URL ? "configured" : "awaiting-dedicated-project",

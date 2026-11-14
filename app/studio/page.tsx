@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarClock, CheckCircle2, CircleDashed, Cloud, Database, Film, KeyRound, LockKeyhole, ShieldCheck, Sparkles, Youtube } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarClock, CheckCircle2, CircleDashed, Cloud, Database, Film, KeyRound, LockKeyhole, ShieldCheck, Youtube } from "lucide-react";
 import { configured, createUserClient } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export default async function Studio() {
   }
  }
  return <div className="studio-page shell">
-   <header className="nav"><Link className="brand" href="/"><span className="brand-icon"><Sparkles size={19}/></span>AFriendly<span className="brand-muted">.Studio</span></Link><Link href="/" className="nav-link"><ArrowLeft size={15}/> Overview</Link></header>
+   <header className="nav"><Link className="brand" href="/"><span className="brand-icon" aria-hidden="true"><span className="macdot"/><span className="macdot"/><span className="macdot"/><span className="macdot"/></span>macdots<span className="brand-muted">.studio</span></Link><Link href="/" className="nav-link"><ArrowLeft size={15}/> Overview</Link></header>
    <div className="studio-head"><span className="eyebrow"><span className="pulse"/> OWNER-ONLY EARLY ACCESS</span><h1>Studio <em>workspace.</em></h1><p>Private launch readiness. Customer content remains isolated and unavailable until authentication and storage are configured.</p></div>
    <div className="studio-layout">
      <section className="studio-panel">

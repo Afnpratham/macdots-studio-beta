@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "AFriendly Studio — Private Beta",
+  title: "MacDots Studio — Private Beta",
   description: "Your friendly AI content team. Private beta for creators.",
   robots: { index: false, follow: false }
 };

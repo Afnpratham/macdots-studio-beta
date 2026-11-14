@@ -1,11 +1,11 @@
-# AFriendly Studio private cloud beta
+# MacDots Studio private cloud beta
 
 This is a **separate** Next.js project. It does not include or expose any
 local CreatorOS personal YouTube OAuth secrets, saved tokens, SQLite, Drive
 receipts, voice model weights, footage, or publication data.
 
 ## Implemented
-- Premium responsive AFriendly landing page.
+- Premium responsive MacDots landing page.
 - Owner/private-beta deployment protected by Vercel Authentication.
 - Private studio cloud-readiness page.
 - Honest /api/health response.
@@ -54,3 +54,6 @@ npm run dev
 
 Never deploy the personal CreatorOS Python HTTP localhost service verbatim.
 It explicitly assumes local-only access and uses owner-specific storage.
+
+## MacDots rebrand and deployment
+The selected product name is **MacDots**, with customer-facing dashboard **MacDots Studio** and future ChatGPT plugin **MacDots**. No domain has been purchased and trademark clearance is outstanding. The registered `macdots.ai` domain is not configured; do not link to or claim ownership of it. Historical internal product name CreatorOS refers only to the private developer-facing original.

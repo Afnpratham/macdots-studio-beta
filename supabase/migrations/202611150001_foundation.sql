@@ -1,4 +1,4 @@
--- AFriendly Studio dedicated DB only. Never apply to existing PixelBridge data.
+-- MacDots Studio dedicated DB only. Never apply to existing PixelBridge data.
 create extension if not exists pgcrypto;
 create table public.workspaces (
  id uuid primary key default gen_random_uuid(),
@@ -118,6 +118,6 @@ create policy "owners see entitlements" on public.plan_entitlements for select t
 -- media, publishing receipts, or billing. All changes require a verified
 -- backend identity, workspace ownership, exact-video QA, channel verification.
 insert into storage.buckets(id,name,public,file_size_limit)
- values('afriendly-private-media','afriendly-private-media',false,1073741824)
+ values('macdots-private-media','macdots-private-media',false,1073741824)
  on conflict(id) do nothing;
 -- No browser storage policies until signed upload routes are audited.
