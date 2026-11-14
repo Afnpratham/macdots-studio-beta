@@ -15,7 +15,7 @@ export default function Home() {
   </header>
   <main className="shell">
     <section className="hero">
-      <div className="eyebrow"><span className="pulse"/> THE FRIENDLIER WAY TO CREATE</div>
+      <div className="eyebrow"><span className="pulse"/> THE CREATIVE WAY TO CREATE</div>
       <h1>Make content you’re<br/><em>proud to publish.</em></h1>
       <p className="hero-sub">Your creative team for research-backed videos, expressive narration, beautiful edits and thoughtful publishing. All in one calm workspace.</p>
       <div className="actions">
@@ -25,7 +25,7 @@ export default function Home() {
       <div className="hero-preview" aria-label="Illustration of production workflow, not a live analytics dashboard">
         <div className="preview-top"><span><i className="dot"/><i className="dot"/><i className="dot"/></span><span>MacDots / Creative workspace</span><span className="preview-tag">PRODUCT PREVIEW</span></div>
         <div className="preview-body">
-          <aside className="mock-side"><div className="mock-logo">a.</div><div className="mock-side-active">◫</div><div>▣</div><div>◷</div><div>◈</div></aside>
+          <aside className="mock-side"><div className="mock-logo">m.</div><div className="mock-side-active">◫</div><div>▣</div><div>◷</div><div>◈</div></aside>
           <div className="mock-main"><div className="tiny-title">A CREATIVE STUDIO, NOT ANOTHER TOOL</div>
           <h3>Every great video starts somewhere.</h3><p>One thoughtful workflow, from the first idea to the final frame.</p>
           <div className="mock-track">
