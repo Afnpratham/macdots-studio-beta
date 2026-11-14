@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+private/
+creds/
+media/
+*.mp4
+*.wav
