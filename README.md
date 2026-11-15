@@ -57,3 +57,6 @@ It explicitly assumes local-only access and uses owner-specific storage.
 
 ## MacDots rebrand and deployment
 The selected product name is **MacDots**, with customer-facing dashboard **MacDots Studio** and future ChatGPT plugin **MacDots**. No domain has been purchased and trademark clearance is outstanding. The registered `macdots.ai` domain is not configured; do not link to or claim ownership of it. Historical internal product name CreatorOS refers only to the private developer-facing original.
+
+## CreatorOS Premium V3 visual parity (2026-11-15)
+MacDots `/studio` now uses the same sidebar/topbar/dashboard format and eight-stage production orientation as the owner's running CreatorOS app, with independent and tenant-safe data. See `docs/CREATOROS_PARITY_AND_MODEL_DEPLOYMENT.md`. Presentation styles are synced and namespaced via `scripts/sync-creatoros-design.mjs`. This is a read-only cloud beta UI, **not** a production render, voice synthesis, uploader or real-time migration. Existing CreatorOS, StayHooked and Metricool services are not modified.
