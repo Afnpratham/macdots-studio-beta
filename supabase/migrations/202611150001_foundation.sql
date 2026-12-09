@@ -1,4 +1,4 @@
--- MacDots Studio dedicated DB only. Never apply to existing PixelBridge data.
+-- Apply only to a dedicated MacDots project database; never reuse an unrelated production database.
 create extension if not exists pgcrypto;
 create table public.workspaces (
  id uuid primary key default gen_random_uuid(),

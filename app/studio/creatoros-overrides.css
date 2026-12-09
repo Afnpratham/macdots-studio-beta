@@ -1,0 +1,45 @@
+/* MacDots-specific affordances layered over CreatorOS Premium V3 parity CSS. */
+#macdots-studio .md-dots{font-size:13px;letter-spacing:2px;line-height:.7;white-space:pre;text-align:center}
+#macdots-studio .brand{border:0;background:none;text-align:left}
+#macdots-studio .md-spotlight-symbol{height:100%;display:grid;place-items:center;color:#b2a0ff;font-weight:850;font-size:90px;letter-spacing:14px;line-height:.7;transform:rotate(-12deg);text-shadow:0 12px 60px #b2a0ff58}
+#macdots-studio .md-search-row{display:flex;align-items:center;gap:12px;margin:18px 0 25px;color:var(--muted)}
+#macdots-studio .md-search-row input{flex:1}
+#macdots-studio .md-search-row select{max-width:225px}
+#macdots-studio .md-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);margin:25px 0 13px}
+#macdots-studio .md-dayhead{padding:12px 6px;text-align:center;font-size:10px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--border)}
+#macdots-studio .md-day{min-height:100px;padding:10px;border-right:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);font-size:11px}
+#macdots-studio .md-day:nth-child(7n){border-right:0}
+#macdots-studio .md-day.faded{background:var(--sidebar)}
+#macdots-studio .md-day b{font-weight:550}
+#macdots-studio .md-muted,#macdots-studio .md-small-note{color:var(--muted);font-size:11px;line-height:1.65}
+#macdots-studio .md-small-note{margin-top:12px}
+#macdots-studio .md-pad{padding:20px 22px;display:grid;gap:13px;font-size:12px}
+#macdots-studio .md-pad p{line-height:1.65}
+#macdots-studio .md-pad .button{justify-self:start}
+#macdots-studio .md-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#macdots-studio .md-status{display:flex;gap:12px;align-items:center;color:var(--muted)}
+#macdots-studio .notice{margin:0 0 23px}
+#macdots-studio .notice a{font-weight:600;text-decoration:underline}
+#macdots-studio .sidebar .workspace-switch{width:100%}
+#macdots-studio .topbar .icon-button,#macdots-studio .sidebar .icon-button{display:grid;place-items:center}
+#macdots-studio .topbar .mobile-menu{display:none}
+#macdots-studio .sidebar .nav-link svg,#macdots-studio .app-footer svg{flex-shrink:0}
+#macdots-studio .spotlight-visual{pointer-events:none}
+#macdots-studio .main-shell{min-height:100vh;display:flex;flex-direction:column}
+#macdots-studio #main{flex:1}
+#macdots-studio .main-shell .app-footer{margin-top:auto}
+@media(max-width:850px){
+  #macdots-studio .topbar .mobile-menu{display:grid}
+  #macdots-studio .md-settings-grid{grid-template-columns:1fr}
+  #macdots-studio .md-day{min-height:75px}
+  #macdots-studio .md-search-row{flex-wrap:wrap}
+  #macdots-studio .md-search-row select{max-width:100%}
+}
+@media(max-width:550px){
+  #macdots-studio .md-calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
+  #macdots-studio .md-day{min-height:52px;padding:5px}
+  #macdots-studio .md-dayhead{font-size:9px}
+  #macdots-studio .spotlight-copy{width:92%;padding:22px}
+  #macdots-studio .spotlight-visual{opacity:.12}
+  #macdots-studio .md-search-row select{width:100%}
+}

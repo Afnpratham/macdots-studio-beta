@@ -1,59 +1,89 @@
-# MacDots Studio private cloud beta
+# MacDots Studio — private cloud beta
 
-This is a **separate** Next.js project. It does not include or expose any
-local CreatorOS personal YouTube OAuth secrets, saved tokens, SQLite, Drive
-receipts, voice model weights, footage, or publication data.
+MacDots Studio is a separate Next.js application for a future multi-workspace
+video production product. It is not the personal local production service.
 
 ## Implemented
-- Premium responsive MacDots landing page.
-- Owner/private-beta deployment protected by Vercel Authentication.
-- Private studio cloud-readiness page.
-- Honest /api/health response.
-- /api/channels enforces Supabase session and RLS when configured. Until
-  then returns HTTP 503 rather than leaking any existing CreatorOS accounts.
-- Google sign-in and callback scaffold via Supabase Auth, inactive until
-  a **dedicated** new project is provisioned.
-- SQL migration with owner-scoped tables (workspaces, memberships, channels,
-  video projects, jobs, private assets, publish receipts, entitlements),
-  explicit RLS and a private media bucket, intentionally not yet applied.
-- Vercel production builds checked with npm run build and TypeScript.
+
+- Responsive MacDots landing page and protected private-beta deployment.
+- Studio interface preview with empty, account-independent workspace state.
+- Supabase Google sign-in scaffold, inactive until a dedicated project is
+  configured.
+- Owner-scoped database schema with row-level security and a private media
+  bucket. The migration has not been applied to a live database.
+- Read-only channel listing that requires a valid signed-in Supabase session.
+- Source-only Python media-worker prototype under `worker/`. It validates
+  media manifests, optionally invokes an externally installed voice model,
+  renders review-only videos with FFmpeg, and runs technical QA.
 
 ## Not yet implemented
-- Customer onboarding, payment checkout, YouTube OAuth authorization,
-  rendering workers, Google Drive/R2 asset movement, scheduling, publishing
-  and an authenticated multiuser product. DO NOT portray this as completed.
-- No demo records, fake growth numbers, or automatic uploads.
+
+- Customer onboarding, invitations, subscriptions, or billing.
+- YouTube channel OAuth and credential storage.
+- Cloud media upload/download routes or tenant-scoped signed playback.
+- Supabase-backed job claiming, worker orchestration, retries, and recovery.
+- Deployed rendering workers, narration model hosting, or production storage.
+- YouTube scheduling, uploads, analytics, or customer-facing publishing.
+
+The worker package is a local CLI/Docker prototype only. It is not connected
+to Supabase, the web application, or a customer job queue. It has no YouTube
+publishing capability. Do not describe these pending systems as completed.
+
+## Data and security boundaries
+
+This repository intentionally excludes:
+
+- API keys, OAuth tokens, passwords, and account credentials.
+- Personal channel identifiers, account records, analytics, and schedules.
+- Private production records, release queues, receipts, and research archives.
+- Actual video, audio, image, or other customer media assets.
+- Model weights, local virtual environments, databases, and generated files.
+
+Never import a personal production database, channel connection, media folder,
+or cloud-drive archive into the hosted product. Every customer workspace must
+be isolated by server-side authorization and database/storage policies. Never
+deploy a personal localhost production server directly to the internet.
 
 ## Next steps
-1. Owner chooses a new Supabase organization. Do **not** reuse the existing
-   PixelBridge Production project. Supabase project may incur costs.
-2. Create the dedicated project, apply migration and verify two-user
-   cross-tenant isolation for every RLS table, including storage.
-3. Configure Supabase Google sign-in and callback URL, then add URL and
-   publishable key as Vercel encrypted environment variables; never expose
-   service-role or OAuth refresh tokens to client code.
-4. Create a persistent Python production backend plus worker queue on
-   Railway/Render/Fly; render in isolated containers, not a Vercel function.
-5. Store all customer media in private workspace-prefixed storage and serve
-   signed time-limited links. Do not use the founder's Google Drive for
-   other customers.
-6. Implement separate OAuth per YouTube channel with identity verification
-   using YouTube channels.list(mine=true), support separate Google accounts
-   and Brand Account selection, and store tokens encrypted in a secret store.
-7. Add entitlements, plan limits, exact-SHA video approvals, source-rights
-   review, duplicate upload prevention, upload receipts and audit logging.
-8. Complete Razorpay merchant onboarding before implementing subscriptions.
-9. Launch public user signup only after tests, audits and legal policies.
-10. Build the ChatGPT MCP plugin against the *same* authenticated backend.
+
+1. Provision a dedicated Supabase project only after the owner approves the
+   recurring cost. Do not reuse an unrelated production database.
+2. Apply the migration to that dedicated project and test two-user
+   cross-workspace isolation for every table and storage operation.
+3. Complete workspace onboarding and authenticated draft creation.
+4. Add server-side, tenant-checked signed upload/download routes for private
+   media storage. Do not use a founder's personal cloud drive for customers.
+5. Connect the Python worker to an authenticated queue using atomic job
+   claiming, bounded retries, idempotency, and per-workspace checks.
+6. Build and benchmark the worker in a Linux container. Install voice-model
+   packages and weights separately after licence review; never commit weights.
+7. Implement separate OAuth grants for each customer's YouTube channel,
+   verify the selected channel identity, and store tokens in a server-side
+   secret manager.
+8. Add exact-file approval, source-rights checks, duplicate-upload prevention,
+   verified receipts, audit logs, entitlements, and plan limits.
+9. Complete legal, privacy, billing, and security reviews before public signup.
+10. Build the ChatGPT integration against the same authenticated backend.
 
 ## Development
-npm ci
-npm run typecheck
-npm run build
-npm run dev
 
-Never deploy the personal CreatorOS Python HTTP localhost service verbatim.
-It explicitly assumes local-only access and uses owner-specific storage.
+    npm ci
+    npm run typecheck
+    npm run build
+    npm run dev
 
-## MacDots rebrand and deployment
-The selected product name is **MacDots**, with customer-facing dashboard **MacDots Studio** and future ChatGPT plugin **MacDots**. No domain has been purchased and trademark clearance is outstanding. The registered `macdots.ai` domain is not configured; do not link to or claim ownership of it. Historical internal product name CreatorOS refers only to the private developer-facing original.
+Python worker checks:
+
+    python -m pip install -r worker/requirements.txt
+    python -m unittest discover -s tests -v
+    python -m worker.cli --help
+
+The worker Docker image includes FFmpeg and technical-QA dependencies. It does
+not include model weights, credentials, customer assets, or cloud queue access.
+See [worker/README.md](worker/README.md).
+
+## Licensing
+
+No licence is granted by this repository at present. Do not assume the source
+or separately installed model weights are approved for redistribution or
+commercial use. Review each dependency and model licence before deployment.
